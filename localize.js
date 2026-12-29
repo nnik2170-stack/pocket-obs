@@ -1,0 +1,240 @@
+// Russian UI strings are the keys. Columns: English, German, Simplified Chinese, Japanese.
+const messages = new Map([
+  ["Подключение к ПК", ["Connect to your PC", "Mit PC verbinden", "连接电脑", "PC に接続"]],
+  ["Код или ссылка из Pocket OBS", ["Pocket OBS code or link", "Pocket OBS-Code oder Link", "Pocket OBS 连接码或链接", "Pocket OBS のコードまたはリンク"]],
+  ["Войти", ["Connect", "Verbinden", "连接", "接続"]],
+  ["QR из фото", ["QR from photo", "QR aus Foto", "从照片识别", "写真から読み取る"]],
+  ["Можно открыть обычную камеру телефона, навести на QR-код на ПК и нажать ссылку.", ["Scan the QR code on your PC with your phone camera and tap the link.", "Scanne den QR-Code am PC mit der Handykamera und öffne den Link.", "用手机相机扫描电脑上的二维码并打开链接。", "スマホのカメラで PC の QR コードを読み取り、リンクをタップしてください。"]],
+  ["Подключение и настройки", ["Connection & settings", "Verbindung und Einstellungen", "连接与设置", "接続と設定"]],
+  ["Запусти OBS. Панель сама найдёт локальный сервер WebSocket.", ["Start OBS. Pocket OBS will find the local WebSocket server.", "Starte OBS. Pocket OBS sucht den lokalen WebSocket-Server.", "启动 OBS 后将自动查找本机 WebSocket 服务器。", "OBS を起動するとローカルの WebSocket サーバーを自動検出します。"]],
+  ["Включить WebSocket", ["Enable WebSocket", "WebSocket aktivieren", "启用 WebSocket", "WebSocket を有効化"]],
+  ["Настроить клипы · 120 с", ["Set up clips · 120 s", "Clips einrichten · 120 s", "设置剪辑 · 120 秒", "クリップ設定 · 120 秒"]],
+  ["Источники звука и подключение", ["Audio sources & connection", "Audioquellen und Verbindung", "音频源与连接", "音声ソースと接続"]],
+  ["Указать порт и пароль вручную", ["Enter port and password manually", "Port und Passwort manuell eingeben", "手动输入端口和密码", "ポートとパスワードを手動で入力"]],
+  ["Порт", ["Port", "Port", "端口", "ポート"]],
+  ["Пароль OBS", ["OBS password", "OBS-Passwort", "OBS 密码", "OBS パスワード"]],
+  ["Выбери три разных источника OBS. Для игры и Discord добавь отдельные захваты звука приложений.", ["Choose three different OBS sources. Capture game and Discord audio separately.", "Wähle drei verschiedene OBS-Quellen. Erfasse Spiel und Discord getrennt.", "选择三个不同的 OBS 源。请分别采集游戏和 Discord 的声音。", "異なる OBS ソースを 3 つ選択してください。ゲームと Discord の音声は別々に取り込みます。"]],
+  ["Игра", ["Game", "Spiel", "游戏", "ゲーム"]],
+  ["Микрофон", ["Microphone", "Mikrofon", "麦克风", "マイク"]],
+  ["Сохранить", ["Save", "Speichern", "保存", "保存"]],
+  ["02　Телефон", ["02　Phone", "02　Smartphone", "02　手机", "02　スマートフォン"]],
+  ["Подключи телефон к домашней сети и отсканируй QR-код камерой телефона. Не показывай код в эфире.", ["Connect your phone to your home network and scan the QR code. Keep the code off stream.", "Verbinde dein Handy mit dem Heimnetz und scanne den QR-Code. Zeige ihn nicht im Stream.", "手机连接家庭网络后扫描二维码。请勿在直播中展示。", "スマホを自宅のネットワークに接続し、QR コードを読み取ります。配信に映さないでください。"]],
+  ["Код для ручного входа", ["Manual pairing code", "Kopplungscode", "手动连接码", "手動接続コード"]],
+  ["Сменить код", ["Change code", "Code ändern", "更换连接码", "コードを変更"]],
+  ["03　Сервисы", ["03　Services", "03　Dienste", "03　服务", "03　サービス"]],
+  ["Войти через Twitch", ["Sign in with Twitch", "Mit Twitch anmelden", "登录 Twitch", "Twitch でログイン"]],
+  ["Войти в DonationAlerts", ["Sign in to DonationAlerts", "Bei DonationAlerts anmelden", "登录 DonationAlerts", "DonationAlerts にログイン"]],
+  ["Для автора · выпуск установщика", ["Developer · Build installer", "Entwicklung · Installer erstellen", "开发者 · 生成安装程序", "開発者向け · インストーラー作成"]],
+  ["Зарегистрируй приложения один раз. Для обоих укажи адрес возврата", ["Register each app once. Use this redirect URI for both", "Registriere beide Apps einmalig. Gemeinsame Weiterleitungs-URI", "请先注册应用。两个服务的重定向地址均为", "各アプリを一度登録し、両方に次のリダイレクト URI を指定してください"]],
+  [". Вставь публичный Client ID хотя бы одного сервиса. Никогда не вводи секреты или токены.", [". Enter a public client ID for at least one service. Never enter secrets or tokens.", ". Gib mindestens eine öffentliche Client-ID ein. Keine Geheimnisse oder Tokens eingeben.", "。至少输入一个服务的公开客户端 ID。请勿输入密钥或令牌。", "。少なくとも 1 つの公開クライアント ID を入力してください。秘密鍵やトークンは入力しないでください。"]],
+  ["Консоль Twitch ↗", ["Twitch console ↗", "Twitch-Konsole ↗", "Twitch 控制台 ↗", "Twitch コンソール ↗"]],
+  ["Приложения DonationAlerts ↗", ["DonationAlerts apps ↗", "DonationAlerts-Apps ↗", "DonationAlerts 应用 ↗", "DonationAlerts アプリ ↗"]],
+  ["Сохранить для проверки", ["Save for testing", "Zum Testen speichern", "保存并测试", "テスト用に保存"]],
+  ["Собрать EXE для пользователей", ["Build EXE for distribution", "EXE zur Verteilung erstellen", "生成发布版 EXE", "配布用 EXE を作成"]],
+  ["В сборку войдут только программа и публичные ID. Установщик не подписан. Проверь вход перед публикацией.", ["Only the app and public IDs are included. The installer is unsigned. Test sign-in before publishing.", "Enthalten sind nur App und öffentliche IDs. Der Installer ist unsigniert. Teste die Anmeldung vor der Veröffentlichung.", "仅包含程序和公开 ID。安装程序未签名，请在发布前测试登录。", "アプリと公開 ID のみ含まれます。インストーラーは未署名です。公開前にログインを確認してください。"]],
+  ["Отключить сервисы", ["Disconnect services", "Dienste trennen", "断开服务", "サービスの連携を解除"]],
+  ["Автозапуск с OBS и лицензии", ["Start with OBS & licenses", "Autostart mit OBS und Lizenzen", "随 OBS 启动与许可", "OBS との自動起動とライセンス"]],
+  ["Чтобы запускать панель вместе с OBS, открой «Инструменты → Скрипты → +». Введи в адресную строку окна выбора файла", ["To start with OBS, open Tools → Scripts → +. In the file picker, enter", "Öffne in OBS Werkzeuge → Skripte → +. Gib im Dateidialog diesen Pfad ein", "要随 OBS 启动，请打开工具 → 脚本 → +，在地址栏输入", "OBS と同時に起動するには、ツール → スクリプト → ＋ を開き、次のパスを入力します"]],
+  ["и выбери PocketOBS.lua. После выхода из OBS сервер продолжает работать.", ["and select PocketOBS.lua. The server keeps running after OBS closes.", "und wähle PocketOBS.lua. Der Server läuft nach dem Schließen von OBS weiter.", "并选择 PocketOBS.lua。关闭 OBS 后服务器仍会运行。", "次に PocketOBS.lua を選択します。OBS を閉じてもサーバーは動作し続けます。"]],
+  ["Лицензии компонентов", ["Component licenses", "Komponentenlizenzen", "组件许可", "コンポーネントのライセンス"]],
+  ["Остановить сервер", ["Stop server", "Server stoppen", "停止服务器", "サーバーを停止"]],
+  ["Ожидание кадра OBS", ["Waiting for OBS preview", "Warte auf OBS-Vorschau", "等待 OBS 预览", "OBS プレビューを待機中"]],
+  ["Проверка OBS…", ["Checking OBS…", "Prüfe OBS…", "正在检查 OBS…", "OBS を確認中…"]],
+  ["Настройки эфира", ["Stream settings", "Stream-Einstellungen", "直播设置", "配信設定"]],
+  ["Название на Twitch", ["Twitch title", "Twitch-Titel", "Twitch 标题", "Twitch タイトル"]],
+  ["Обновить на Twitch", ["Update on Twitch", "Auf Twitch aktualisieren", "更新到 Twitch", "Twitch に反映"]],
+  ["Заметка к эфиру", ["Stream note", "Stream-Notiz", "直播备注", "配信メモ"]],
+  ["Только в Pocket OBS. Видна на подключённых устройствах и остаётся после эфира.", ["Only in Pocket OBS. Connected devices can see it even after the stream ends.", "Nur in Pocket OBS. Auch nach dem Stream auf verbundenen Geräten sichtbar.", "仅保存在 Pocket OBS。直播结束后，已连接设备仍可查看。", "Pocket OBS 内でのみ保存され、配信終了後も接続端末から確認できます。"]],
+  ["Сохранить заметку", ["Save note", "Notiz speichern", "保存备注", "メモを保存"]],
+  ["Как сохранить последние 2 минуты", ["How to save the last 2 minutes", "Die letzten 2 Minuten speichern", "如何保存最近两分钟", "直近 2 分間を保存する方法"]],
+  ["OBS → Настройки → Вывод → Буфер повтора. Включи буфер и укажи 120 секунд. Проверь лимит памяти и путь записи. Запусти буфер заранее. Пока он заполняется, клип будет короче.", ["OBS → Settings → Output → Replay Buffer. Enable it and set 120 seconds. Check memory and recording path. Start the buffer early. Clips are shorter until it fills up.", "OBS → Einstellungen → Ausgabe → Wiederholungspuffer. Aktiviere ihn für 120 Sekunden. Prüfe Speicherlimit und Aufnahmepfad. Starte ihn frühzeitig, sonst sind Clips kürzer.", "OBS → 设置 → 输出 → 回放缓存。启用并设为 120 秒，检查内存限制和录制路径。请提前启动缓存，未填满时剪辑会较短。", "OBS → 設定 → 出力 → リプレイバッファを有効にして 120 秒に設定します。メモリ上限と保存先を確認し、早めに開始してください。蓄積するまでは短くなります。"]],
+  ["Сцены", ["Scenes", "Szenen", "场景", "シーン"]],
+  ["Звук", ["Audio", "Audio", "音频", "音声"]],
+  ["Чат", ["Chat", "Chat", "聊天", "チャット"]],
+  ["Донаты", ["Donations", "Spenden", "打赏", "投げ銭"]],
+  ["Сцены программы", ["Program scenes", "Programmszenen", "输出场景", "配信シーン"]],
+  ["Микшер", ["Mixer", "Audiomixer", "混音器", "ミキサー"]],
+  ["Источники", ["Sources", "Quellen", "来源", "ソース"]],
+  ["Назначь источники в настройках Pocket OBS на ПК.", ["Assign sources in Pocket OBS settings on your PC.", "Weise die Quellen in Pocket OBS am PC zu.", "请在电脑上的 Pocket OBS 设置中分配音频源。", "PC の Pocket OBS 設定でソースを割り当ててください。"]],
+  ["Другие источники", ["Other sources", "Weitere Quellen", "其他来源", "その他のソース"]],
+  ["Отдельно ↗", ["Pop out ↗", "Separat öffnen ↗", "独立窗口 ↗", "別窓で開く ↗"]],
+  ["Последние донаты", ["Recent donations", "Letzte Spenden", "最近打赏", "最近の投げ銭"]],
+  ["Отклик кнопок", ["Button feedback", "Tastenfeedback", "按键反馈", "ボタンの反応"]],
+  ["Сканировать QR-код", ["Scan QR code", "QR-Code scannen", "扫描二维码", "QR コードを読み取る"]],
+  ["Сканировать QR-код камерой", ["Scan QR code with camera", "QR-Code mit Kamera scannen", "用相机扫描二维码", "カメラで QR コードを読み取る"]],
+  ["Выбрать снимок QR-кода", ["Select QR photo", "QR-Foto wählen", "选择二维码照片", "QR コードの写真を選択"]],
+  ["Эфир", ["Stream", "Stream", "直播", "配信"]],
+  ["До 140 символов", ["Up to 140 characters", "Bis zu 140 Zeichen", "最多 140 个字符", "140 文字以内"]],
+  ["План, таймкоды, напоминания…", ["Plan, timestamps, reminders…", "Plan, Zeitmarken, Erinnerungen…", "计划、时间点、提醒…", "予定、タイムスタンプ、リマインダー…"]],
+  ["Код устарел или неверен. Отсканируй актуальный QR-код на ПК.", ["Invalid or expired code. Scan the current QR code on your PC.", "Code ungültig oder abgelaufen. Scanne den aktuellen QR-Code am PC.", "连接码无效或已过期。请重新扫描电脑上的二维码。", "コードが無効か期限切れです。PC の最新の QR コードを読み取ってください。"]],
+  ["Проверь код подключения", ["Check the pairing code", "Kopplungscode prüfen", "检查连接码", "接続コードを確認"]],
+  ["Нет связи с сервером", ["Cannot reach server", "Server nicht erreichbar", "无法连接服务器", "サーバーに接続できません"]],
+  ["Сохранено", ["Saved", "Gespeichert", "已保存", "保存しました"]],
+  ["Нет источника", ["No source", "Keine Quelle", "无来源", "ソースなし"]],
+  ["Пароль сохранён", ["Password saved", "Passwort gespeichert", "密码已保存", "パスワード保存済み"]],
+  ["Пароль WebSocket", ["WebSocket password", "WebSocket-Passwort", "WebSocket 密码", "WebSocket パスワード"]],
+  ["и", ["and", "und", "和", "と"]],
+  ["пока недоступны в этой версии.", ["unavailable in this build.", "in dieser Version nicht verfügbar.", "在此版本中不可用。", "はこのバージョンでは使用できません。"]],
+  ["· добавь публичный ID в разделе автора.", ["· add a public ID in Developer settings.", "· öffentliche ID im Entwicklerbereich hinzufügen.", "· 请在开发者设置中添加公开 ID。", "· 開発者設定で公開 ID を追加してください。"]],
+  ["Проверь публичные Client ID", ["Check public client IDs", "Öffentliche Client-IDs prüfen", "检查公开客户端 ID", "公開クライアント ID を確認"]],
+  ["В EXE будут видны эти публичные ID. Это точно не пароли и не токены?", ["These IDs will be visible in the EXE. Confirm they are public IDs, not passwords or tokens.", "Diese IDs sind in der EXE sichtbar. Sind es öffentliche IDs ohne Passwörter oder Tokens?", "这些 ID 将在 EXE 中可见。请确认仅包含公开 ID，没有密码或令牌。", "ID は EXE 内で公開されます。パスワードやトークンを含まない公開 ID ですか？"]],
+  ["Закрой OBS. Включить сервер WebSocket с паролем? Он может принимать подключения из сети. Сохраним резервную копию config.json.", ["Close OBS first. Enable password-protected WebSocket? It can accept network connections. A backup of config.json will be saved.", "Schließe OBS. WebSocket mit Passwort aktivieren? Netzwerkzugriffe sind möglich. Eine Sicherung von config.json wird erstellt.", "请关闭 OBS。启用密码保护的 WebSocket？它可接受网络连接，将备份 config.json。", "OBS を閉じてください。パスワード付き WebSocket を有効にしますか？ネットワーク接続を受け付けます。config.json をバックアップします。"]],
+  ["Включить буфер повтора на 120 секунд в текущем профиле OBS? Путь записи и лимит памяти останутся прежними.", ["Enable a 120-second replay buffer for this profile? Recording path and memory limit stay unchanged.", "120 Sekunden Wiederholungspuffer für dieses Profil aktivieren? Aufnahmepfad und Speicherlimit bleiben gleich.", "为当前配置启用 120 秒回放缓存？录制路径和内存限制保持不变。", "現在のプロファイルで 120 秒のリプレイバッファを有効にしますか？保存先とメモリ上限は変わりません。"]],
+  ["Автовыбор", ["Auto", "Automatisch", "自动选择", "自動選択"]],
+  ["Нет доступного адреса. Проверь сеть и порт 17892, затем перезапусти Pocket OBS.", ["No address available. Check the network and port 17892, then restart Pocket OBS.", "Keine Adresse verfügbar. Prüfe Netzwerk und Port 17892 und starte Pocket OBS neu.", "无可用地址。请检查网络及端口 17892，然后重启 Pocket OBS。", "アドレスがありません。ネットワークとポート 17892 を確認し、Pocket OBS を再起動してください。"]],
+  ["Сервер остановлен", ["Server stopped", "Server gestoppt", "服务器已停止", "サーバーを停止しました"]],
+  ["Введи Client ID", ["Enter client ID", "Client-ID eingeben", "输入客户端 ID", "クライアント ID を入力"]],
+  ["Авторизация не завершена. Вернись в настройки и повтори вход.", ["Sign-in incomplete. Return to settings and try again.", "Anmeldung nicht abgeschlossen. Versuche es in den Einstellungen erneut.", "登录未完成。请返回设置重试。", "ログインが完了しませんでした。設定から再試行してください。"]],
+  ["OBS сохраняет клип…", ["OBS is saving the clip…", "OBS speichert den Clip…", "OBS 正在保存剪辑…", "OBS でクリップを保存中…"]],
+  ["Закрыть без сохранения изменений?", ["Discard unsaved changes?", "Ungespeicherte Änderungen verwerfen?", "放弃未保存的更改？", "未保存の変更を破棄しますか？"]],
+  ["Загрузка…", ["Loading…", "Laden…", "加载中…", "読み込み中…"]],
+  ["Введи название", ["Enter a title", "Titel eingeben", "输入标题", "タイトルを入力"]],
+  ["Сохранение…", ["Saving…", "Speichern…", "保存中…", "保存中…"]],
+  ["Название обновлено на Twitch", ["Twitch title updated", "Twitch-Titel aktualisiert", "Twitch 标题已更新", "Twitch のタイトルを更新しました"]],
+  ["Заметка сохранена на ПК", ["Note saved on PC", "Notiz auf dem PC gespeichert", "备注已保存到电脑", "PC にメモを保存しました"]],
+  ["Жду OBS…", ["Waiting for OBS…", "Warte auf OBS…", "等待 OBS…", "OBS を待機中…"]],
+  ["Нет связи с OBS", ["OBS unavailable", "OBS nicht erreichbar", "OBS 未连接", "OBS 未接続"]],
+  ["Завершить эфир", ["End stream", "Stream beenden", "结束直播", "配信終了"]],
+  ["Начать эфир", ["Go live", "Stream starten", "开始直播", "配信開始"]],
+  ["Завершить трансляцию в OBS?", ["End the stream in OBS?", "Stream in OBS beenden?", "结束 OBS 直播？", "OBS の配信を終了しますか？"]],
+  ["Начать трансляцию на площадке, выбранной в OBS?", ["Go live on the platform selected in OBS?", "Stream auf der in OBS gewählten Plattform starten?", "在 OBS 选定的平台开始直播？", "OBS で選択したサービスで配信を開始しますか？"]],
+  ["Эфир завершён", ["Stream ended", "Stream beendet", "直播已结束", "配信が終了しました"]],
+  ["Эфир запущен", ["Stream started", "Stream gestartet", "直播已开始", "配信を開始しました"]],
+  ["Проверь статус в OBS. Возможна задержка трансляции.", ["Check OBS status. There may be a stream delay.", "Prüfe den OBS-Status. Der Stream kann verzögert sein.", "检查 OBS 状态。直播可能有延迟。", "OBS の状態を確認してください。配信に遅延がある可能性があります。"]],
+  ["Подключение…", ["Connecting…", "Verbinden…", "连接中…", "接続中…"]],
+  ["Автоматическая настройка клипов доступна до начала эфира.", ["Set up clips before going live.", "Richte Clips vor dem Stream ein.", "请在直播前设置剪辑。", "配信開始前にクリップを設定してください。"]],
+  ["Если сервер выключен, закрой OBS и нажми кнопку ниже. Для портативной версии используй ручную настройку.", ["If WebSocket is off, close OBS and press the button below. For portable OBS, use manual setup.", "Ist WebSocket aus, schließe OBS und drücke die Taste unten. Portable Version manuell einrichten.", "如果 WebSocket 已关闭，请退出 OBS 并点击下方按钮。便携版请手动设置。", "WebSocket が無効の場合、OBS を閉じて下のボタンを押します。ポータブル版は手動で設定してください。"]],
+  ["● OBS подключён", ["● OBS connected", "● OBS verbunden", "● OBS 已连接", "● OBS 接続済み"]],
+  ["○ OBS отключён", ["○ OBS disconnected", "○ OBS getrennt", "○ OBS 未连接", "○ OBS 未接続"]],
+  ["Включи буфер повтора в настройках OBS", ["Enable Replay Buffer in OBS settings", "Wiederholungspuffer in OBS aktivieren", "在 OBS 设置中启用回放缓存", "OBS 設定でリプレイバッファを有効にしてください"]],
+  ["В профиле OBS буфер", ["OBS buffer:", "OBS-Puffer:", "OBS 缓存", "OBS バッファ"]],
+  ["с. Поставь 120 с для двухминутных клипов.", ["s. Set 120 s for two-minute clips.", "s. Für 2-Minuten-Clips 120 s einstellen.", "秒。两分钟剪辑请设为 120 秒。", "秒。2 分間のクリップには 120 秒を設定してください。"]],
+  ["НЕТ ДАННЫХ", ["NO DATA", "KEINE DATEN", "暂无数据", "データなし"]],
+  ["ОФЛАЙН", ["OFFLINE", "OFFLINE", "离线", "オフライン"]],
+  ["Зрители", ["Viewers", "Zuschauer", "观众", "視聴者"]],
+  ["Включить микр.", ["Unmute mic", "Mikro an", "打开麦克风", "ミュート解除"]],
+  ["Выключить микр.", ["Mute mic", "Mikro aus", "麦克风静音", "マイクをミュート"]],
+  ["Нет микрофона", ["No mic", "Kein Mikro", "无麦克风", "マイクなし"]],
+  ["Клип · 2 мин", ["Clip · 2 min", "Clip · 2 Min.", "剪辑 · 2 分钟", "クリップ · 2 分"]],
+  ["Сохранить клип", ["Save clip", "Clip speichern", "保存剪辑", "クリップを保存"]],
+  ["Запустить буфер", ["Start buffer", "Puffer starten", "启动缓存", "バッファ開始"]],
+  ["Сохранено ·", ["Saved ·", "Gespeichert ·", "已保存 ·", "保存済み ·"]],
+  ["Клип сохранён на ПК", ["Clip saved on PC", "Clip auf dem PC gespeichert", "剪辑已保存到电脑", "PC にクリップを保存しました"]],
+  ["· недоступен", ["· unavailable", "· nicht verfügbar", "· 不可用", "· 利用不可"]],
+  ["недоступен", ["unavailable", "nicht verfügbar", "不可用", "利用不可"]],
+  ["выбери источник на ПК", ["select a source on PC", "Quelle am PC wählen", "在电脑上选择来源", "PC でソースを選択"]],
+  ["дБ", ["dB", "dB", "dB", "dB"]],
+  ["Включить", ["Unmute", "Aktivieren", "取消静音", "ミュート解除"]],
+  ["Выключить", ["Mute", "Stummschalten", "静音", "ミュート"]],
+  ["Выкл", ["Off", "Aus", "关", "オフ"]],
+  ["Вкл", ["On", "An", "开", "オン"]],
+  ["Аноним", ["Anonymous", "Anonym", "匿名", "匿名"]],
+  ["В сети", ["Online", "Online", "在线", "オンライン"]],
+  ["Нет ответа ПК. Проверь сеть Wi-Fi и запущена ли панель.", ["No response from PC. Check Wi-Fi and make sure Pocket OBS is running.", "Keine Antwort vom PC. Prüfe WLAN und ob Pocket OBS läuft.", "电脑无响应。请检查 Wi-Fi 和 Pocket OBS 是否正在运行。", "PC から応答がありません。Wi-Fi と Pocket OBS の起動を確認してください。"]],
+  ["Вибрация недоступна", ["Haptics unavailable", "Vibration nicht verfügbar", "不支持振动", "振動非対応"]],
+  ["Вибрация · Вкл", ["Vibration · On", "Vibration · An", "振动 · 开", "振動 · オン"]],
+  ["Вибрация · Выкл", ["Vibration · Off", "Vibration · Aus", "振动 · 关", "振動 · オフ"]],
+  ["Распознаю QR-код…", ["Reading QR code…", "Lese QR-Code…", "正在识别二维码…", "QR コードを読み取り中…"]],
+  ["Не удалось прочитать снимок. Открой обычную «Камеру» iPhone и нажми ссылку над QR-кодом. Или введи код из раздела «Телефон» на ПК.", ["Cannot read photo. Scan the QR code with your phone camera or enter the code shown under Phone on your PC.", "Foto nicht lesbar. Scanne den QR-Code mit der Handykamera oder gib den Code unter Smartphone am PC ein.", "无法识别。请使用手机相机扫码或输入电脑上“手机”下的连接码。", "読み取れません。スマホのカメラでスキャンするか、PC の「スマートフォン」にあるコードを入力してください。"]],
+  ["Это другой QR-код. Проверь адрес в разделе «Телефон» на ПК.", ["Wrong QR code. Check the address under Phone on your PC.", "Falscher QR-Code. Prüfe die Adresse unter Smartphone am PC.", "二维码不匹配。请检查电脑上“手机”下的地址。", "別の QR コードです。PC の「スマートフォン」のアドレスを確認してください。"]],
+  ["Код распознан. Подключаюсь…", ["Code recognized. Connecting…", "Code erkannt. Verbinde…", "识别成功，正在连接…", "読み取り成功。接続中…"]],
+  ["Не удалось прочитать фото. Попробуй другой снимок или введи код вручную.", ["Cannot open photo. Try another image or enter the code manually.", "Foto nicht lesbar. Wähle ein anderes Bild oder gib den Code ein.", "无法读取照片。请换一张或手动输入连接码。", "写真を開けません。別の画像を選ぶかコードを入力してください。"]],
+  ["Введи 16 символов из раздела «Телефон» на ПК или вставь ссылку из QR-кода.", ["Enter the 16 characters under Phone on your PC or paste the QR link.", "Gib den 16-stelligen Code unter Smartphone am PC ein oder füge den QR-Link ein.", "请输入电脑上“手机”下的 16 位连接码或粘贴二维码链接。", "PC の「スマートフォン」の 16 桁のコードを入力するか、QR リンクを貼り付けてください。"]],
+  ["Подключаюсь…", ["Connecting…", "Verbinde…", "正在连接…", "接続中…"]],
+  ["Сначала полностью закрой OBS и повтори попытку.", ["Close OBS completely and try again.", "Schließe OBS vollständig und versuche es erneut.", "请完全关闭 OBS 后重试。", "OBS を完全に終了して再試行してください。"]],
+  ["Запусти OBS хотя бы один раз. Для портативной версии включи WebSocket вручную.", ["Run OBS once first. For portable OBS, enable WebSocket manually.", "Starte OBS einmal. Bei portablem OBS WebSocket manuell aktivieren.", "请先运行一次 OBS。便携版请手动启用 WebSocket。", "OBS を一度起動してください。ポータブル版では手動で WebSocket を有効にします。"]],
+  ["Не удалось прочитать настройки OBS", ["Cannot read OBS settings", "OBS-Einstellungen nicht lesbar", "无法读取 OBS 设置", "OBS 設定を読み取れません"]],
+  ["Ошибка резервного копирования", ["Backup failed", "Sicherung fehlgeschlagen", "备份失败", "バックアップ失敗"]],
+  ["Не удалось сохранить настройки. Включи сервер вручную.", ["Could not save settings. Enable the server manually.", "Speichern fehlgeschlagen. Aktiviere den Server manuell.", "保存失败。请手动启用服务器。", "設定を保存できません。手動でサーバーを有効にしてください。"]],
+  ["Готово. Запусти OBS для подключения.", ["Ready. Start OBS to connect.", "Fertig. Starte OBS zum Verbinden.", "设置完成。请启动 OBS。", "準備完了。OBS を起動してください。"]],
+  ["Порт %d вернул HTTP %d вместо WebSocket. Сверь порт в OBS.", ["Port %d returned HTTP %d instead of WebSocket. Check the OBS port.", "Port %d meldet HTTP %d statt WebSocket. Prüfe den OBS-Port.", "端口 %d 返回 HTTP %d。请检查 OBS 端口。", "ポート %d から HTTP %d が返されました。OBS のポートを確認してください。"]],
+  ["Порт %d не ответил вовремя. Проверь сервер WebSocket в OBS.", ["Port %d timed out. Check OBS WebSocket.", "Zeitüberschreitung an Port %d. Prüfe OBS WebSocket.", "端口 %d 超时，请检查 OBS WebSocket。", "ポート %d がタイムアウトしました。OBS WebSocket を確認してください。"]],
+  ["В настройках OBS сервер WebSocket выключен. Включи его и нажми «Применить».", ["Enable WebSocket in OBS and click Apply.", "Aktiviere WebSocket in OBS und klicke auf Übernehmen.", "请在 OBS 中启用 WebSocket 并点击应用。", "OBS で WebSocket を有効にして「適用」を押してください。"]],
+  ["Нет подключения к OBS на портах %v. Запусти OBS на этом ПК, включи сервер WebSocket и сверь порт.", ["Cannot reach OBS on ports %v. Start OBS, enable WebSocket and check the port.", "OBS auf Ports %v nicht erreichbar. Starte OBS, aktiviere WebSocket und prüfe den Port.", "无法通过端口 %v 连接 OBS。请启动 OBS、启用 WebSocket 并检查端口。", "ポート %v で接続できません。OBS を起動し、WebSocket とポートを確認してください。"]],
+  ["Подключаюсь к OBS…", ["Connecting to OBS…", "Verbinde mit OBS…", "正在连接 OBS…", "OBS に接続中…"]],
+  ["Связь с OBS прервана", ["OBS connection lost", "OBS-Verbindung unterbrochen", "OBS 连接中断", "OBS との接続が切れました"]],
+  ["Нет приветствия OBS WebSocket 5 на", ["No OBS WebSocket 5 handshake at", "Keine OBS WebSocket 5-Antwort auf", "无法完成 OBS WebSocket 5 握手", "OBS WebSocket 5 応答なし"]],
+  [". Проверь порт и версию OBS.", [". Check the OBS port and version.", ". Prüfe OBS-Port und Version.", "。请检查 OBS 端口和版本。", "。OBS のポートとバージョンを確認してください。"]],
+  ["Включи защиту паролем WebSocket в OBS", ["Enable WebSocket password protection in OBS", "WebSocket-Passwortschutz in OBS aktivieren", "在 OBS 启用 WebSocket 密码保护", "OBS で WebSocket のパスワード保護を有効にしてください"]],
+  ["OBS доступен на", ["OBS reachable at", "OBS erreichbar unter", "OBS 已连接至", "OBS 接続先"]],
+  [". Проверь пароль WebSocket и нажми «Сохранить».", [". Check the WebSocket password and click Save.", ". Prüfe das WebSocket-Passwort und klicke auf Speichern.", "。检查 WebSocket 密码并点击保存。", "。WebSocket パスワードを確認し「保存」を押してください。"]],
+  ["Неизвестная команда", ["Unknown command", "Unbekannter Befehl", "未知命令", "不明なコマンド"]],
+  ["Не удалось проверить статус эфира в OBS", ["Cannot check stream status in OBS", "Streamstatus in OBS nicht abrufbar", "无法检查直播状态", "配信状態を確認できません"]],
+  ["Статус эфира уже изменился", ["Stream status already changed", "Streamstatus bereits geändert", "直播状态已改变", "配信状態が変わりました"]],
+  ["Запусти буфер повтора", ["Start the replay buffer", "Wiederholungspuffer starten", "启动回放缓存", "リプレイバッファを開始してください"]],
+  ["Сначала заверши эфир, запись и буфер повтора.", ["Stop streaming, recording and replay buffering first.", "Stoppe zuerst Stream, Aufnahme und Puffer.", "请先停止直播、录制和回放缓存。", "配信、録画、リプレイバッファを先に停止してください。"]],
+  ["Проверь длительность буфера в OBS.", ["Check buffer duration in OBS.", "Prüfe die Pufferdauer in OBS.", "检查 OBS 缓存时长。", "OBS でバッファ時間を確認してください。"]],
+  ["Проверь параметры буфера в OBS вручную.", ["Check buffer settings manually in OBS.", "Prüfe die Puffereinstellungen in OBS manuell.", "请手动检查 OBS 缓存设置。", "OBS でバッファ設定を確認してください。"]],
+  ["Буфер настроен на 120 секунд. Перезапусти OBS и нажми «Запустить буфер».", ["Buffer set to 120 seconds. Restart OBS and select Start buffer.", "Puffer auf 120 Sekunden gesetzt. Starte OBS neu und wähle Puffer starten.", "缓存已设为 120 秒。重启 OBS，点击启动缓存。", "120 秒に設定しました。OBS を再起動し「バッファ開始」を押してください。"]],
+  ["Нет доступа", ["Access denied", "Zugriff verweigert", "拒绝访问", "アクセス拒否"]],
+  ["Заметка изменена на другом устройстве. Скопируй текст и открой настройки эфира заново.", ["Note changed on another device. Copy your text and reopen stream settings.", "Notiz auf anderem Gerät geändert. Kopiere den Text und öffne die Stream-Einstellungen erneut.", "其他设备已更改备注。请复制文本并重新打开直播设置。", "別の端末でメモが変更されました。テキストをコピーし、配信設定を開き直してください。"]],
+  ["Максимум 2000 символов", ["Up to 2000 characters", "Bis zu 2000 Zeichen", "最多 2000 个字符", "2000 文字以内"]],
+  ["Не удалось записать заметку", ["Cannot save note", "Notiz nicht gespeichert", "无法保存备注", "メモを保存できません"]],
+  ["Нет ответа OBS", ["No response from OBS", "Keine Antwort von OBS", "OBS 无响应", "OBS から応答なし"]],
+  ["OBS не отвечает", ["OBS is not responding", "OBS antwortet nicht", "OBS 未响应", "OBS が応答しません"]],
+  ["Проверь порт", ["Check port", "Port prüfen", "检查端口", "ポートを確認"]],
+  ["Выбери разные источники для каждого канала", ["Select a different source for each channel", "Wähle für jeden Kanal eine andere Quelle", "请为每个声道选择不同的源", "チャンネルごとに異なるソースを選択してください"]],
+  ["Не удалось сохранить", ["Could not save", "Speichern fehlgeschlagen", "无法保存", "保存できません"]],
+  ["Не удалось прочитать settings.dat в %APPDATA%\\\\PocketOBS", ["Cannot read settings.dat", "settings.dat nicht lesbar", "无法读取 settings.dat", "settings.dat を読み取れません"]],
+  ["Ошибка записи настроек", ["Cannot write settings", "Einstellungen nicht gespeichert", "无法写入设置", "設定を書き込めません"]],
+  ["Нет связи", ["No connection", "Keine Verbindung", "没有连接", "未接続"]],
+  ["HTTP %d · проверь авторизацию", ["HTTP %d · check authorization", "HTTP %d · Anmeldung prüfen", "HTTP %d · 请检查授权", "HTTP %d · 認証を確認"]],
+  ["Ошибка ответа API", ["Invalid API response", "Ungültige API-Antwort", "API 响应无效", "API 応答エラー"]],
+  ["Подключи Twitch на ПК", ["Connect Twitch on PC", "Twitch am PC verbinden", "请在电脑上连接 Twitch", "PC で Twitch を連携"]],
+  ["Проверь Twitch ·", ["Check Twitch ·", "Twitch prüfen ·", "检查 Twitch ·", "Twitch を確認 ·"]],
+  ["Подключи DonationAlerts на ПК", ["Connect DonationAlerts on PC", "DonationAlerts am PC verbinden", "请在电脑上连接 DonationAlerts", "PC で DonationAlerts を連携"]],
+  ["Проверь DonationAlerts ·", ["Check DonationAlerts ·", "DonationAlerts prüfen ·", "检查 DonationAlerts ·", "DonationAlerts を確認 ·"]],
+  ["Ошибка сохранения", ["Save failed", "Speicherfehler", "保存失败", "保存失敗"]],
+  ["На ПК открой «Сервисы» и заново войди через Twitch для изменения названия.", ["To change the title, sign in to Twitch again under Services on your PC.", "Melde dich zum Ändern des Titels am PC unter Dienste erneut bei Twitch an.", "要更改标题，请在电脑上的“服务”中重新登录 Twitch。", "タイトルを変更するには PC の「サービス」で Twitch に再ログインしてください。"]],
+  ["Ошибка запроса", ["Request failed", "Anfrage fehlgeschlagen", "请求失败", "リクエスト失敗"]],
+  ["Нет ответа Twitch. Перепроверь название.", ["No response from Twitch. Check the title again.", "Twitch antwortet nicht. Prüfe den Titel erneut.", "Twitch 无响应。请再次检查标题。", "Twitch から応答がありません。タイトルを再確認してください。"]],
+  ["Слишком много запросов. Попробуй позже.", ["Too many requests. Try later.", "Zu viele Anfragen. Versuche es später erneut.", "请求过多，请稍后重试。", "リクエストが多すぎます。後でお試しください。"]],
+  ["Введи название от 1 до 140 символов", ["Enter a title of 1–140 characters", "Titel mit 1–140 Zeichen eingeben", "请输入 1 至 140 个字符的标题", "タイトルは 1～140 文字で入力してください"]],
+  ["Twitch не принял название. Проверь текст и права доступа.", ["Twitch rejected the title. Check the text and permissions.", "Twitch hat den Titel abgelehnt. Prüfe Text und Berechtigungen.", "Twitch 拒绝了标题。请检查文字和授权。", "Twitch がタイトルを拒否しました。内容と権限を確認してください。"]],
+  ["Не удалось получить данные Twitch", ["Could not load Twitch data", "Twitch-Daten nicht abrufbar", "无法加载 Twitch 数据", "Twitch データを取得できません"]],
+  ["Сменить язык и перезагрузить страницу? Несохранённые изменения пропадут.", ["Change language and reload? Unsaved edits will be lost.", "Sprache ändern und Seite neu laden? Ungespeicherte Eingaben gehen verloren.", "切换语言并重新加载？未保存的更改将丢失。", "言語を変更して再読み込みしますか？未保存の編集内容は失われます。"]],
+])
+const languages=['en','de','zh-CN','ja','ru']
+const picker=document.getElementById('language')
+const preferred=localStorage.getItem('pocket.language')
+const locale=languages.includes(preferred)?preferred:'en'
+document.documentElement.lang=picker.value=locale
+picker.setAttribute('aria-label',['Language','Sprache','语言','言語','Язык'][languages.indexOf(locale)])
+function tr(text){
+ const key=text.trim(), value=messages.get(key)?.[languages.indexOf(locale)]
+ return value?text.replace(key,value):text
+}
+// Only translate UI labels and server-owned messages, never chat, notes or source names.
+const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT)
+for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=tr(n.nodeValue)
+for(const attr of ['title','placeholder','aria-label','alt']){
+ for(const el of document.querySelectorAll('['+attr+']'))el.setAttribute(attr,tr(el.getAttribute(attr)))
+}
+const patterns=[...messages.keys()].filter(k=>/%[dv]/.test(k)).map(k=>{
+ const pattern=k.split(/%[dv]/).map(s=>s.replaceAll('.', '\\.')).join('([0-9 \\[\\]]+)')
+ return [k,new RegExp('^'+pattern+'$')]
+})
+function statusText(text){
+ if(!text||locale==='ru'||typeof text!=='string')return text
+ if(messages.has(text.trim()))return tr(text)
+ for(const [key,re] of patterns){
+  const m=text.match(re)
+  if(m){let i=1;return tr(key).replace(/%[dv]/g,()=>m[i++])}
+ }
+ for(const prefix of ['Проверь Twitch ·','Проверь DonationAlerts ·','Проверь длительность буфера в OBS.']){
+  if(text.startsWith(prefix))return tr(prefix)+' '+statusText(text.slice(prefix.length).trim())
+ }
+ for(const [a,b] of [['Нет приветствия OBS WebSocket 5 на','. Проверь порт и версию OBS.'],['OBS доступен на','. Проверь пароль WebSocket и нажми «Сохранить».']]){
+  if(text.startsWith(a)&&text.endsWith(b))return tr(a)+text.slice(a.length,-b.length)+tr(b)
+ }
+ return text
+}
+picker.onchange=()=>{
+ const dirty=['gameChoice','micChoice','discordChoice','manual','port','pass','tid','did','code'].some(id=>document.getElementById(id).dataset.edited)
+ if((dirty||titleField.value!==originalTitle||noteField.value!==originalNote)&&!confirm(tr('Сменить язык и перезагрузить страницу? Несохранённые изменения пропадут.'))){
+  picker.value=locale;return
+ }
+ localStorage.setItem('pocket.language',picker.value)
+ location.reload()
+}
+document.addEventListener('input',e=>{if(e.target.matches('input,select'))e.target.dataset.edited='1'})

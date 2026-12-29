@@ -10,7 +10,7 @@
 go mod verify
 go test ./...
 go vet ./...
-go build -trimpath -ldflags="-s -w -H windowsgui" -o PocketOBS_Studio_0.5.6.exe .
+go build -trimpath -ldflags="-s -w -H windowsgui" -o PocketOBS_Studio_0.6.0.exe .
 ```
 
 Это авторская сборка без встроенных Client ID. Для локального управления OBS они не нужны. При установке авторская версия заменяет установленный экземпляр Pocket OBS текущего пользователя.

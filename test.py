@@ -40,6 +40,23 @@ try:
   page=b.new_page(viewport=dict(width=390,height=844));page.set_default_timeout(8500)
   page.on('pageerror',lambda e:print(e));page.on('console',lambda e:print(e.text[:140]) if e.type=='error' else None)
   page.goto("http://localhost:17891");page.wait_for_selector('#replay')
+  assert page.input_value('#language')=='en'
+  assert page.inner_text('#tabs button:first-child')=='Scenes'
+  assert page.evaluate("statusText('Порт 4455 вернул HTTP 400 вместо WebSocket. Сверь порт в OBS.')").startswith('Port 4455 returned HTTP 400')
+  assert page.evaluate("statusText('Нет подключения к OBS на портах [4455 4456]. Запусти OBS на этом ПК, включи сервер WebSocket и сверь порт.')").startswith('Cannot reach OBS')
+  def switch(page,code):
+   with page.expect_navigation():
+    page.select_option('#language',code)
+   page.wait_for_function("lang=>document.documentElement.lang===lang",arg=code)
+   assert page.input_value('#language')==code
+  for code,scenes in [('de','Szenen'),('zh-CN','场景'),('ja','シーン'),('en','Scenes'),('ru','Сцены')]:
+   switch(page,code)
+   page.wait_for_selector('#replay')
+   assert page.inner_text('#tabs button:first-child')==scenes
+   assert page.evaluate('document.body.scrollWidth')<=390
+   if code!='ru':
+    assert page.evaluate("""()=>!/[а-яё]/i.test(document.querySelector('#settings').textContent)"""),page.inner_text('#settings')
+  print("Five desktop languages verified")
   page.on('dialog',lambda dialog:dialog.accept())
   page.click('#replay');page.wait_for_selector('#result:has-text("120")')
   assert params['RecRBTime']=='120' and params['RecRB']=='true'
@@ -95,6 +112,14 @@ try:
   page.add_init_script("window.taps=[];Object.defineProperty(navigator,'vibrate',{configurable:true,value:ms=>{taps.push(ms);return true}})")
   page.goto(url);page.fill('#code','wrong');page.click('#pair button');page.wait_for_timeout(800);assert page.is_visible('#login')
   page.fill('#code',url+'#'+key);page.click('#pair button');page.wait_for_selector('#pic');print(page.inner_text('body')[:320])
+  assert page.input_value('#language')=='en'
+  for code,labels in [('de','Stream starten'),('zh-CN','开始直播'),('ja','配信開始'),('ru','Начать эфир')]:
+   switch(page,code)
+   page.wait_for_selector('#pic')
+   assert page.inner_text('#broadcast')==labels
+   assert page.locator('#sceneList').inner_text().find('Пауза')>=0
+   assert page.evaluate('document.body.scrollWidth')<=390
+  print("Mobile languages and original scene names verified")
   assert page.evaluate("document.body.scrollWidth")<=390
   page.evaluate("taps.length=0")
   page.click('#tabs button:nth-child(2)')

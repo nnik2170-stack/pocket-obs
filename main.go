@@ -27,6 +27,9 @@ var zxing []byte
 //go:embed jsQR.js
 var decoder []byte
 
+//go:embed localize.js
+var localize []byte
+
 //go:embed ui.html
 var page []byte
 
@@ -95,6 +98,11 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p := r.URL.Path
+	if p == "/localize.js" && r.Method == "GET" {
+		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		w.Write(localize)
+		return
+	}
 	if (p == "/jsQR.js" || p == "/zxing.js") && r.Method == "GET" {
 		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
 		if p == "/zxing.js" {

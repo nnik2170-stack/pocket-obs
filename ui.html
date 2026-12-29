@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pocket OBS</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pocket OBS</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0d13;color:#f5f6ff;font:15px/1.45 system-ui,sans-serif;--mint:#66edc4;--dim:#a1abc1;--panel:#171b26}main{max-width:740px;margin:auto;padding:16px 14px 90px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:18px}strong{font-size:19px;letter-spacing:-.7px}strong i{display:inline-block;width:17px;height:17px;border:5px solid var(--mint);border-radius:50%;margin-right:7px;vertical-align:-1px}small,summary,p,label{color:var(--dim)}small{font-size:13px}p{margin:8px 0}section,details{background:var(--panel);padding:16px;border:1px solid #252b3b;border-radius:20px;margin:12px 0}summary{cursor:pointer;font-weight:650;color:white}h2{font-size:17px;margin:0 0 12px;letter-spacing:-.3px}button,input,select,.link{font:inherit;border:0;border-radius:12px;padding:12px;background:#282f40;color:inherit;min-width:0;max-width:100%}button,.link{cursor:pointer;font-weight:600;touch-action:manipulation;overflow-wrap:anywhere}button:active{transform:scale(.97)}button:disabled{opacity:.5}a{color:var(--mint)}.link{text-decoration:none;display:inline-block}input:not([type=range]),select{display:block;width:100%;margin:5px 0 12px;background:#0e111a;border:1px solid #343c50}input[type=range]{width:100%;accent-color:var(--mint);margin:7px 0;padding:0;height:32px}.on,.primary{background:var(--mint);color:#08261e}.bad{background:#562538;color:#ffafbe}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid button{min-height:54px}.status{font-size:13px;color:var(--dim);text-align:right}#preview{aspect-ratio:16/9;border-radius:16px;background:#161c28;display:grid;place-items:center;overflow:hidden;position:relative;margin:12px 0}#pic{width:100%;height:100%;position:absolute;object-fit:contain;inset:0;cursor:zoom-in}#timer{font:600 19px monospace}#live{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:800}#live.on{background:#ff4667;color:white}#clip{background:#aa94ff;color:#160f31}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#eeeaff;color:#171123;border-radius:14px;padding:13px;width:min(92%,510px);box-shadow:0 6px 40px #0009;z-index:5;overflow-wrap:anywhere}#qr{width:185px;border-radius:12px;display:block;margin:14px auto}.entry,.track{padding:12px 0;border-top:1px solid #2a3040;overflow-wrap:anywhere}.entry b{color:#beaaff}.entry em{color:var(--mint);font-style:normal;float:right}.track b{overflow-wrap:anywhere;flex:1}.track button{padding:8px 12px;font-size:14px}.meter{height:6px;border-radius:5px;overflow:hidden;background:linear-gradient(90deg,#48dbaf 65%,#f9d65b 83%,#fc506c 96%)}.meter div{background:#32384a;height:100%;transition:transform .12s}#messages{max-height:340px;overflow:auto;overflow-wrap:anywhere}#messages div{padding:5px 0}#messages b{color:#b79aff}body.chat #messages{max-height:calc(100dvh - 200px);font-size:18px}#path,#warning{display:block;overflow-wrap:anywhere;margin:8px 0}code{color:var(--mint);overflow-wrap:anywhere}#warning{color:#ffb588}#tabs{display:flex;gap:5px;position:sticky;top:0;background:#0b0d13;padding:9px 0;z-index:2}#tabs button{flex:1;padding:10px 4px;font-size:14px}#tabs span{color:#ed5274}[hidden]{display:none!important}
 
@@ -12,8 +12,8 @@
 .touchBox>input.touchSwitch{all:revert;position:absolute;top:50%;left:50%;width:51px;height:31px;max-width:none;margin:0;padding:0;opacity:0;transform:translate(-50%,-50%) scale(16,6);pointer-events:none;touch-action:manipulation}
 .directTouch .touchBox>button:enabled:not([hidden])+input.touchSwitch{pointer-events:auto}
 .touchBox:active>button:enabled{filter:brightness(1.2)}
-#scan:focus-within{outline:2px solid white}#qr{width:min(492px,100%,55vh);height:auto;aspect-ratio:1;image-rendering:pixelated}#phone{scroll-margin:20px}</style>
-<main><header><strong><i></i>Pocket OBS</strong><div id="status" class="status"></div></header>
+#scan:focus-within{outline:2px solid white}#qr{width:min(492px,100%,55vh);height:auto;aspect-ratio:1;image-rendering:pixelated}#phone{scroll-margin:20px}header{flex-wrap:wrap}#language{width:auto;margin:0;padding:8px;font-size:14px;color:var(--mint)}#tabs button{min-width:0;font-size:clamp(11px,3.4vw,14px)}@media(max-width:500px){#status{order:3;flex-basis:100%;text-align:left}header{gap:5px;margin-bottom:12px}}#feedback,#audio>.row{flex-wrap:wrap}#settings,summary,small{overflow-wrap:anywhere}</style>
+<main><header><strong><i></i>Pocket OBS</strong><div id="status" class="status"></div><select id="language" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option></select></header>
 <section id="login" hidden><h2>Подключение к ПК</h2>
 <form id="pair"><label for="code">Код или ссылка из Pocket OBS</label>
 <div class="row" style="margin:6px 0 12px">
@@ -27,7 +27,7 @@
 <p id="scanStatus" role="status" style="font-size:13px;margin:12px 0 0">Можно открыть обычную камеру телефона, навести на QR-код на ПК и нажать ссылку.</p>
 </form></section>
 <div id="app" hidden>
-<details id="settings" hidden><summary>Подключение и настройки · 0.5.6</summary><p id="diag" style="overflow-wrap:anywhere"></p>
+<details id="settings" hidden><summary>Подключение и настройки<span> · 0.6.0</span></summary><p id="diag" style="overflow-wrap:anywhere"></p>
 <h3>01　OBS Studio</h3>
 <p id="obsHelp">Запусти OBS. Панель сама найдёт локальный сервер WebSocket.</p>
 <button id="enable" class="primary">Включить WebSocket</button>
@@ -74,68 +74,74 @@
 <small>Отклик кнопок</small><button id="vibrate" aria-pressed="true" style="font-size:14px;padding:10px 14px"></button>
 </div>
 </div><div id="toast" hidden></div></main>
+<script src="/localize.js"></script>
 <script>
 const $=id=>document.getElementById(id),admin=location.host==='localhost:17891',solo=location.pathname==='/chat',auth=location.pathname==='/auth'
 let key=admin?'pc':localStorage.getItem('panel'),last={},timer,tab=0,locked=false
 function note(t){$('toast').hidden=false;$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4700)}
 async function api(path,d={},png=false){
  let r=await fetch('/'+path,{method:'POST',headers:{'X-Panel':key||'none'},body:JSON.stringify(d),signal:AbortSignal.timeout(9000)})
- if(r.status===403&&!admin){key='';$('scanStatus').textContent='Код устарел или неверен. Отсканируй актуальный QR-код на ПК.';localStorage.removeItem('panel');$('app').hidden=true;$('login').hidden=false;throw Error('Проверь код подключения')}
- if(!r.ok)throw Error('Нет связи с сервером')
- return png?r.blob():r.json()
+ if(r.status===403&&!admin){key='';$('scanStatus').textContent=tr('Код устарел или неверен. Отсканируй актуальный QR-код на ПК.');localStorage.removeItem('panel');$('app').hidden=true;$('login').hidden=false;throw Error(tr('Проверь код подключения'))}
+ if(!r.ok)throw Error(tr('Нет связи с сервером'))
+ if(png)return r.blob()
+ const payload=await r.json()
+ if(['save','enable','action'].includes(path))return statusText(payload)
+ if(payload?.error)payload.error=statusText(payload.error)
+ if(path==='state')for(const name of ['obs','irc','twitch','da','videoError'])payload[name]=statusText(payload[name])
+ return payload
 }
 function el(tag,text){let e=document.createElement(tag);e.textContent=text;return e}
-async function save(d){let e=await api('save',d||{Manual:$('manual').checked,Port:+$('port').value,Password:$('pass').value,Game:$('gameChoice').value,Discord:$('discordChoice').value,Mic:$('micChoice').value,TID:$('tid').value.trim(),DID:$('did').value.trim()});if(e)throw Error(e);$('pass').value='';note('Сохранено')}
-const roles=['Игра','Discord','Микрофон'], choices=['Game','Discord','Mic']
+async function save(d){let e=await api('save',d||{Manual:$('manual').checked,Port:+$('port').value,Password:$('pass').value,Game:$('gameChoice').value,Discord:$('discordChoice').value,Mic:$('micChoice').value,TID:$('tid').value.trim(),DID:$('did').value.trim()});if(e)throw Error(e);$('pass').value='';document.querySelectorAll('#settings [data-edited]').forEach(x=>delete x.dataset.edited);note(tr('Сохранено'))}
+const roles=[tr('Игра'),'Discord',tr('Микрофон')], choices=['Game','Discord','Mic']
 let optionKey=''
 for(let title of roles){
- let slot=el('div',''),hint=el('p','Нет источника')
+ let slot=el('div',''),hint=el('p',tr('Нет источника'))
  slot.append(hint);$('featured').append(slot)
 }
 async function setup(){
  let c=await api('settings');$('settings').hidden=false;$('settings').open=true
- $('port').value=c.Port;$('pass').placeholder=c.saved?'Пароль сохранён':'Пароль WebSocket';$('tid').value=c.TID;$('did').value=c.DID;$('key').textContent=c.Key
+ $('port').value=c.Port;$('pass').placeholder=c.saved?tr('Пароль сохранён'):tr('Пароль WebSocket');$('tid').value=c.TID;$('did').value=c.DID;$('key').textContent=c.Key
  $('manual').checked=c.manual
  $('manual').onchange=()=>{$('fields').hidden=!$('manual').checked};$('manual').onchange()
  $('studio').hidden=c.published
  function services(){
  let t=$('tid').value.trim(),d=$('did').value.trim()
  $('tw').disabled=!t;$('daAuth').disabled=!d
- $('services').textContent=[!t?'Twitch':'',!d?'DonationAlerts':''].filter(Boolean).join(' и ')+(!t||!d?(c.published?' пока недоступны в этой версии.':' · добавь публичный ID в разделе автора.'):'')
+ $('services').textContent=[!t?'Twitch':'',!d?'DonationAlerts':''].filter(Boolean).join(tr(' и '))+(!t||!d?(c.published?tr(' пока недоступны в этой версии.'):tr(' · добавь публичный ID в разделе автора.')):'')
  }
  services()
  $('applyIds').onclick=async()=>{await save();services()}
  $('publish').onclick=async()=>{
  let Twitch=$('tid').value.trim(),Alerts=$('did').value.trim()
- if(!(Twitch||Alerts)||Twitch&&!/^[a-zA-Z0-9]{10,64}$/.test(Twitch)||Alerts&&!/^[0-9]{1,20}$/.test(Alerts))return note('Проверь публичные Client ID')
- if(!confirm('В EXE будут видны эти публичные ID. Это точно не пароли и не токены?'))return
+ if(!(Twitch||Alerts)||Twitch&&!/^[a-zA-Z0-9]{10,64}$/.test(Twitch)||Alerts&&!/^[0-9]{1,20}$/.test(Alerts))return note(tr('Проверь публичные Client ID'))
+ if(!confirm(tr('В EXE будут видны эти публичные ID. Это точно не пароли и не токены?')))return
  let blob=await api('publish',{Twitch,Alerts},true),a=el('a','');a.href=URL.createObjectURL(blob);a.download='PocketOBS_Setup.exe';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
  $('enable').onclick=async()=>{
- if(!confirm('Закрой OBS. Включить сервер WebSocket с паролем? Он может принимать подключения из сети. Сохраним резервную копию config.json.'))return
+ if(!confirm(tr('Закрой OBS. Включить сервер WebSocket с паролем? Он может принимать подключения из сети. Сохраним резервную копию config.json.')))return
  $('result').textContent=await api('enable')
  }
  $('replay').onclick=async()=>{
- if(!confirm('Включить буфер повтора на 120 секунд в текущем профиле OBS? Путь записи и лимит памяти останутся прежними.'))return
+ if(!confirm(tr('Включить буфер повтора на 120 секунд в текущем профиле OBS? Путь записи и лимит памяти останутся прежними.')))return
  $('result').textContent=await api('action',{Op:'setupReplay'})
  }
  $('assign').hidden=false
  $('assign').onclick=()=>{$('settings').open=$('more').open=true;$('gameChoice').scrollIntoView({block:'center'})}
  for(let k of choices){
  let sel=$(k.toLowerCase()+'Choice')
- sel.add(new Option('Автовыбор',''))
+ sel.add(new Option(tr('Автовыбор'),''))
  if(c[k])sel.add(new Option(c[k],c[k],true,true))
  }
  const address=c.ips?.[0]
  if(address){
  $('ip').textContent='http://'+address
  $('qr').src=URL.createObjectURL(await api('qr?ip='+encodeURIComponent(address),{},true))
- }else{$('qr').hidden=true;$('ip').textContent='Нет доступного адреса. Проверь сеть и порт 17892, затем перезапусти Pocket OBS.'}
+ }else{$('qr').hidden=true;$('ip').textContent=tr('Нет доступного адреса. Проверь сеть и порт 17892, затем перезапусти Pocket OBS.')}
  $('save').onclick=()=>save();$('reset').onclick=async()=>{await save({Reset:true});location.reload()}
  $('logout').onclick=()=>save({Logout:true})
- $('quit').onclick=async()=>{await api('quit');document.body.textContent='Сервер остановлен';locked=true}
+ $('quit').onclick=async()=>{await api('quit');document.body.textContent=tr('Сервер остановлен');locked=true}
  for(let tw of [true,false])$(tw?'tw':'daAuth').onclick=async()=>{
- let id=$(tw?'tid':'did').value.trim();if(!id)return note('Введи Client ID')
+ let id=$(tw?'tid':'did').value.trim();if(!id)return note(tr('Введи Client ID'))
  await save();let nonce=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
  sessionStorage.setItem('provider',tw?'T':'D');sessionStorage.setItem('nonce',nonce)
  location.href=(tw?'https://id.twitch.tv/oauth2/authorize?':'https://www.donationalerts.com/oauth/authorize?')+new URLSearchParams({response_type:'token',client_id:id,redirect_uri:location.origin+'/auth',scope:tw?'chat:read channel:manage:broadcast':'oauth-user-show oauth-donation-index',state:nonce})
@@ -144,10 +150,10 @@ async function setup(){
 async function callback(){
  let q=new URLSearchParams(location.hash.slice(1)),p=sessionStorage.getItem('provider'),nonce=sessionStorage.getItem('nonce')
  history.replaceState(null,'','/auth');sessionStorage.removeItem('provider');sessionStorage.removeItem('nonce')
- if(!p||!nonce||!q.get('access_token')||((p==='T'||q.has('state'))&&q.get('state')!==nonce)){document.body.textContent='Авторизация не завершена. Вернись в настройки и повтори вход.';return}
+ if(!p||!nonce||!q.get('access_token')||((p==='T'||q.has('state'))&&q.get('state')!==nonce)){document.body.textContent=tr('Авторизация не завершена. Вернись в настройки и повтори вход.');return}
  await save({[p+'Token']:q.get('access_token')});location.replace('/')
 }
-async function action(Op,Name='',extra={}){let err=await api('action',{Op,Name,...extra});if(err)note(err);else if(Op==='clip')note('OBS сохраняет клип…')}
+async function action(Op,Name='',extra={}){let err=await api('action',{Op,Name,...extra});if(err)note(err);else if(Op==='clip')note(tr('OBS сохраняет клип…'))}
 let panels=['scenes','audio','chat','donations']
 function choose(i){tab=i;panels.forEach((id,j)=>{$(id).hidden=i!==j;$('tabs').querySelectorAll('button')[j].classList.toggle('on',i===j)});if(i===3)$('dot').textContent='';if(i===2)$('messages').scrollTop=$('messages').scrollHeight}
 panels.forEach((id,i)=>$('tabs').querySelectorAll('button')[i].onclick=()=>choose(i))
@@ -157,14 +163,14 @@ let pendingSaves=0,formVersion=0,originalNote='',originalTitle='',channelID=''
 const titleField=$('streamTitle'),noteField=$('streamNote')
 $('editStream').onclick=()=>{
  const panel=$('streamForm')
- if(!panel.hidden&&(titleField.value!==originalTitle||noteField.value!==originalNote)&&!confirm('Закрыть без сохранения изменений?'))return
+ if(!panel.hidden&&(titleField.value!==originalTitle||noteField.value!==originalNote)&&!confirm(tr('Закрыть без сохранения изменений?')))return
  let version=++formVersion
  panel.hidden=!panel.hidden
  $('editStream').setAttribute('aria-expanded',!panel.hidden)
  if(panel.hidden)return
  channelID=originalTitle=originalNote=titleField.value=noteField.value=$('channel').textContent=''
  titleField.disabled=noteField.disabled=$('saveNote').disabled=$('sendTitle').disabled=true
- $('titleInfo').textContent=$('noteInfo').textContent='Загрузка…'
+ $('titleInfo').textContent=$('noteInfo').textContent=tr('Загрузка…')
  api('note').then(r=>{
  if(version!==formVersion)return
  originalNote=noteField.value=r.value
@@ -183,15 +189,15 @@ $('editStream').onclick=()=>{
 }
 async function submitField(isTitle){
  const field=isTitle?titleField:noteField,button=$(isTitle?'sendTitle':'saveNote'),info=$(isTitle?'titleInfo':'noteInfo')
- if(isTitle&&!field.value.trim()){info.textContent='Введи название';return}
+ if(isTitle&&!field.value.trim()){info.textContent=tr('Введи название');return}
  pendingSaves++;field.disabled=button.disabled=$('editStream').disabled=true
- info.textContent='Сохранение…'
+ info.textContent=tr('Сохранение…')
  try{
  const result=isTitle?await api('title',{Edit:{ID:channelID,Title:field.value}}):await api('note',{Value:field.value,Previous:originalNote})
  if(result.error){info.textContent=result.error;return}
  if(isTitle)originalTitle=field.value=result.title
  else originalNote=field.value=result.value
- info.textContent=isTitle?'Название обновлено на Twitch':'Заметка сохранена на ПК'
+ info.textContent=isTitle?tr('Название обновлено на Twitch'):tr('Заметка сохранена на ПК')
  }catch(e){info.textContent=e.message}
  finally{field.disabled=button.disabled=false;$('editStream').disabled=--pendingSaves>0}
 }
@@ -201,49 +207,49 @@ let switching=false
 function showStream(s){
  const b=$('broadcast'),known=s.obs==='OK'&&typeof s.live==='boolean'
  b.disabled=!known||switching
- b.textContent=switching?'Жду OBS…':!known?'Нет связи с OBS':s.live?'Завершить эфир':'Начать эфир'
+ b.textContent=switching?tr('Жду OBS…'):!known?tr('Нет связи с OBS'):s.live?tr('Завершить эфир'):tr('Начать эфир')
  b.className=known?(s.live?'bad':'primary'):''
 }
 $('broadcast').onclick=async()=>{
  const wasLive=last.live
  if(switching||last.obs!=='OK'||typeof wasLive!=='boolean')return
- if(!confirm(wasLive?'Завершить трансляцию в OBS?':'Начать трансляцию на площадке, выбранной в OBS?'))return
+ if(!confirm(wasLive?tr('Завершить трансляцию в OBS?'):tr('Начать трансляцию на площадке, выбранной в OBS?')))return
  switching=true;showStream(last)
  try{
  let error=await api('action',{Op:wasLive?'stopStream':'startStream'})
  if(error)return note(error)
  for(let i=0;i<32;i++){
  await new Promise(resolve=>setTimeout(resolve,300))
- if(last.obs==='OK'&&last.live===!wasLive)return note(wasLive?'Эфир завершён':'Эфир запущен')
+ if(last.obs==='OK'&&last.live===!wasLive)return note(wasLive?tr('Эфир завершён'):tr('Эфир запущен'))
  }
- note('Проверь статус в OBS. Возможна задержка трансляции.')
+ note(tr('Проверь статус в OBS. Возможна задержка трансляции.'))
  }finally{switching=false;showStream(last)}
 }
 function render(s){
  showStream(s)
  if(admin){
- $("diag").textContent=s.obs==='OK'?s.diagnostic:(s.obs||'Подключение…')
+ $("diag").textContent=s.obs==='OK'?s.diagnostic:(s.obs||tr('Подключение…'))
  $('enable').hidden=s.obs==='OK';$('replay').hidden=s.obs!=='OK'
- $('obsHelp').textContent=s.obs==='OK'?'Автоматическая настройка клипов доступна до начала эфира.':'Если сервер выключен, закрой OBS и нажми кнопку ниже. Для портативной версии используй ручную настройку.'
+ $('obsHelp').textContent=s.obs==='OK'?tr('Автоматическая настройка клипов доступна до начала эфира.'):tr('Если сервер выключен, закрой OBS и нажми кнопку ниже. Для портативной версии используй ручную настройку.')
  }
  let ok=s.obs==='OK',tracks=s.tracks||[],mic=tracks.find(t=>t.Name===s.mic)
- $('status').textContent=ok?'● OBS подключён':'○ OBS отключён';$('status').style.color=ok?'#66edc4':'#ffb588'
- $('warning').textContent=ok?(s.bufferError?'Включи буфер повтора в настройках OBS':s.seconds&&s.seconds!=='120'?'В профиле OBS буфер '+s.seconds+' с. Поставь 120 с для двухминутных клипов.':''):s.obs
- $('live').textContent=!ok||typeof s.live!=='boolean'?'НЕТ ДАННЫХ':s.live?'● LIVE':'ОФЛАЙН';$('live').className=s.live&&ok?'on':''
+ $('status').textContent=ok?tr('● OBS подключён'):tr('○ OBS отключён');$('status').style.color=ok?'#66edc4':'#ffb588'
+ $('warning').textContent=ok?(s.bufferError?tr('Включи буфер повтора в настройках OBS'):s.seconds&&s.seconds!=='120'?tr('В профиле OBS буфер ')+s.seconds+tr(' с. Поставь 120 с для двухминутных клипов.'):''):s.obs
+ $('live').textContent=!ok||typeof s.live!=='boolean'?tr('НЕТ ДАННЫХ'):s.live?'● LIVE':tr('ОФЛАЙН');$('live').className=s.live&&ok?'on':''
  let sec=Math.floor((s.duration||0)/1000);$('timer').textContent=(s.live&&ok?[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60]:[0,0,0]).map(n=>String(n).padStart(2,'0')).join(':')
- $('viewers').textContent='Зрители  '+(s.viewers??'—')
- $('mic').disabled=!ok||!mic;$('mic').className=mic?.Mute?'bad':'';$('mic').textContent=mic?(mic.Mute?'Включить микр.':'Выключить микр.'):'Нет микрофона'
+ $('viewers').textContent=tr('Зрители  ')+(s.viewers??'—')
+ $('mic').disabled=!ok||!mic;$('mic').className=mic?.Mute?'bad':'';$('mic').textContent=mic?(mic.Mute?tr('Включить микр.'):tr('Выключить микр.')):tr('Нет микрофона')
  $('mic').onclick=()=>action('mute',mic.Name,{Mute:!mic.Mute})
- $('clip').disabled=!ok;$('clip').textContent=s.buffer?(s.seconds==='120'?'Клип · 2 мин':'Сохранить клип'):'Запустить буфер';$('clip').onclick=()=>action(s.buffer?'clip':'start')
- $('path').textContent=s.clip?'Сохранено · '+s.clip:'';if(oldClip!==undefined&&s.clip&&oldClip!==s.clip)note('Клип сохранён на ПК');oldClip=s.clip||''
+ $('clip').disabled=!ok;$('clip').textContent=s.buffer?(s.seconds==='120'?tr('Клип · 2 мин'):tr('Сохранить клип')):tr('Запустить буфер');$('clip').onclick=()=>action(s.buffer?'clip':'start')
+ $('path').textContent=s.clip?tr('Сохранено · ')+s.clip:'';if(oldClip!==undefined&&s.clip&&oldClip!==s.clip)note(tr('Клип сохранён на ПК'));oldClip=s.clip||''
  let sk=JSON.stringify([s.scenes,s.scene,ok]);if(sk!==sceneKey){sceneKey=sk;$('sceneList').replaceChildren();for(let n of s.scenes||[]){let b=el('button',n);b.className=s.scene===n?'on':'';b.disabled=!ok;b.onclick=()=>action('scene',n);$('sceneList').append(b)}}
  let channels=s.channels||[], names=tracks.map(t=>t.Name)
  if(admin&&optionKey!==JSON.stringify(names)){
  optionKey=JSON.stringify(names)
  for(let k of choices){
  let sel=$(k.toLowerCase()+'Choice'),v=sel.value
- sel.replaceChildren(new Option('Автовыбор',''))
- if(v&&!names.includes(v))sel.add(new Option(v+' · недоступен',v))
+ sel.replaceChildren(new Option(tr('Автовыбор'),''))
+ if(v&&!names.includes(v))sel.add(new Option(v+tr(' · недоступен'),v))
  for(let n of names)sel.add(new Option(n,n))
  sel.value=v
  }}
@@ -252,7 +258,7 @@ function render(s){
  let hint=$('featured').children[i].firstChild,n=channels[i]
  hint.hidden=names.includes(n)
  if(hint.hidden)ready++
- else hint.textContent=title+' · '+(n?n+' недоступен':'выбери источник на ПК')
+ else hint.textContent=title+' · '+(n?n+tr(' недоступен'):tr('выбери источник на ПК'))
  })
  $('guide').hidden=ready===3;$('rest').hidden=tracks.length===ready
  for(let [n,r] of rows)if(!tracks.some(t=>t.Name===n)){r.box.remove();rows.delete(n)}
@@ -262,7 +268,7 @@ function render(s){
  let box=el('div','');box.className='track';box.innerHTML='<div class="row"><b></b><small></small><button></button></div><input type="range" min="-60" max="12" step=".5"><div class="meter"><div></div></div>'
  box.querySelector('b').textContent=n;let slider=box.querySelector('input'),label=box.querySelector('small');slider.setAttribute('aria-label',n)
  r={box,slider,label,b:box.querySelector('button'),bar:box.querySelector('.meter div'),hold:0};rows.set(n,r);$('tracks').append(box)
- slider.oninput=()=>{r.hold=Date.now()+2500;label.textContent=slider.value==='-60'?'−∞':slider.value+' дБ'}
+ slider.oninput=()=>{r.hold=Date.now()+2500;label.textContent=slider.value==='-60'?'−∞':slider.value+tr(' дБ')}
  slider.onchange=()=>{r.hold=Date.now()+700;action('volume',n,{Db:+slider.value===-60?-100:+slider.value})}
  
  }
@@ -275,9 +281,9 @@ function render(s){
  if(!source){source=el('small','');source.className='source';source.style.display='block';r.slider.before(source)}
  source.hidden=n===title;source.textContent=n
  }
- r.b.setAttribute('aria-label',(t.Mute?'Включить ':'Выключить ')+title)
- if(Date.now()>r.hold&&!r.slider.matches(':active')){r.slider.value=t.Db;r.label.textContent=t.Db<=-96?'−∞':t.Db.toFixed(1)+' дБ'}
- r.b.disabled=r.slider.disabled=!ok;r.b.textContent=t.Mute?'Выкл':'Вкл';r.b.className=t.Mute?'bad':'';r.b.onclick=()=>action('mute',n,{Mute:!t.Mute})
+ r.b.setAttribute('aria-label',(t.Mute?tr('Включить '):tr('Выключить '))+title)
+ if(Date.now()>r.hold&&!r.slider.matches(':active')){r.slider.value=t.Db;r.label.textContent=t.Db<=-96?'−∞':t.Db.toFixed(1)+tr(' дБ')}
+ r.b.disabled=r.slider.disabled=!ok;r.b.textContent=t.Mute?tr('Выкл'):tr('Вкл');r.b.className=t.Mute?'bad':'';r.b.onclick=()=>action('mute',n,{Mute:!t.Mute})
  r.bar.style.transform='translateX('+(s.levels?.[n]||0)+'%)'
  }
  $('chatStatus').textContent=[s.twitch,s.irc].filter(Boolean).join(' · ')
@@ -285,15 +291,15 @@ function render(s){
  $('daStatus').textContent=s.da
  let ds=s.donations||[],sig=JSON.stringify(ds)
  if(sig!==oldDa){oldDa=sig;$('alerts').replaceChildren()
- for(let d of ds){let box=el('div','');box.className='entry';box.append(el('em',d.Amount+' '+d.Currency),el('b',d.Username||'Аноним'),el('div',d.Message||''),el('small',d.created_at));$('alerts').append(box)}
- if(ds.length||s.da==='В сети'){let d=ds[0];if(d&&lastDonation!==undefined&&d.ID>lastDonation){note((d.Username||'Аноним')+' · '+d.Amount+' '+d.Currency);if(tab!==3)$('dot').textContent=' ●'}lastDonation=d?.ID||0}}
+ for(let d of ds){let box=el('div','');box.className='entry';box.append(el('em',d.Amount+' '+d.Currency),el('b',d.Username||tr('Аноним')),el('div',d.Message||''),el('small',d.created_at));$('alerts').append(box)}
+ if(ds.length||s.da===tr('В сети')){let d=ds[0];if(d&&lastDonation!==undefined&&d.ID>lastDonation){note((d.Username||tr('Аноним'))+' · '+d.Amount+' '+d.Currency);if(tab!==3)$('dot').textContent=' ●'}lastDonation=d?.ID||0}}
  last=s
 }
 async function poll(){if(locked)return
- if(key&&!document.hidden)try{let s=await api('state');$('login').hidden=true;$('app').hidden=false;if(!admin)localStorage.setItem('panel',key);render(s)}catch(e){if(key&&!admin&&!$('login').hidden)$('scanStatus').textContent='Нет ответа ПК. Проверь сеть Wi-Fi и запущена ли панель.';$('status').textContent=e.message;$('controls').inert=true;last={};$('pic').hidden=true;return setTimeout(poll,1300)}
+ if(key&&!document.hidden)try{let s=await api('state');$('login').hidden=true;$('app').hidden=false;if(!admin)localStorage.setItem('panel',key);render(s)}catch(e){if(key&&!admin&&!$('login').hidden)$('scanStatus').textContent=tr('Нет ответа ПК. Проверь сеть Wi-Fi и запущена ли панель.');$('status').textContent=e.message;$('controls').inert=true;last={};$('pic').hidden=true;return setTimeout(poll,1300)}
  $('controls').inert=false;setTimeout(poll,solo?900:350)}
 async function video(){if(locked||solo)return
- if(!document.hidden&&key&&last.obs==='OK')try{let f=await api('frame');$('pic').hidden=!f;if(f)$('pic').src=f;$('hint').textContent=last.videoError||'Ожидание кадра OBS'}catch{$('pic').hidden=true}
+ if(!document.hidden&&key&&last.obs==='OK')try{let f=await api('frame');$('pic').hidden=!f;if(f)$('pic').src=f;$('hint').textContent=last.videoError||tr('Ожидание кадра OBS')}catch{$('pic').hidden=true}
  else $('pic').hidden=true
  setTimeout(video,205)}
 window.onunhandledrejection=e=>note(e.reason.message)
@@ -349,13 +355,13 @@ function setupHaptics(){
  const ios=!native&&navigator.maxTouchPoints>0&&('switch' in document.createElement('input')||/iPhone|iPad|iPod/.test(navigator.userAgent))
  $('feedback').hidden=false
  if(!native&&!ios){
-  btn.disabled=true;btn.textContent='Вибрация недоступна';btn.removeAttribute('aria-pressed');return
+  btn.disabled=true;btn.textContent=tr('Вибрация недоступна');btn.removeAttribute('aria-pressed');return
  }
  let enabled=true
  try{enabled=localStorage.getItem('haptics')!=='off'}catch{}
  function draw(){
   btn.setAttribute('aria-pressed',String(enabled))
-  btn.textContent=enabled?'Вибрация · Вкл':'Вибрация · Выкл'
+  btn.textContent=enabled?tr('Вибрация · Вкл'):tr('Вибрация · Выкл')
   btn.className=enabled?'on':''
   document.body.classList.toggle('directTouch',ios&&enabled)
  }
@@ -457,18 +463,18 @@ async function scanPhoto(event){
  source.value=''
  const msg=$('scanStatus'),img=new Image(),url=URL.createObjectURL(file)
  $('photo').disabled=$('album').disabled=true
- msg.textContent='Распознаю QR-код…'
+ msg.textContent=tr('Распознаю QR-код…')
  try{
   img.src=url
   await img.decode()
   const text=await decodePhoto(img)
-  if(!text){msg.textContent='Не удалось прочитать снимок. Открой обычную «Камеру» iPhone и нажми ссылку над QR-кодом. Или введи код из раздела «Телефон» на ПК.';return}
+  if(!text){msg.textContent=tr('Не удалось прочитать снимок. Открой обычную «Камеру» iPhone и нажми ссылку над QR-кодом. Или введи код из раздела «Телефон» на ПК.');return}
   const parsed=parseCode(text)
-  if(!parsed){msg.textContent='Это другой QR-код. Проверь адрес в разделе «Телефон» на ПК.';return}
+  if(!parsed){msg.textContent=tr('Это другой QR-код. Проверь адрес в разделе «Телефон» на ПК.');return}
   $('code').value=parsed
-  msg.textContent='Код распознан. Подключаюсь…'
+  msg.textContent=tr('Код распознан. Подключаюсь…')
   $('pair').requestSubmit()
- }catch(e){msg.textContent='Не удалось прочитать фото. Попробуй другой снимок или введи код вручную.'}
+ }catch(e){msg.textContent=tr('Не удалось прочитать фото. Попробуй другой снимок или введи код вручную.')}
  finally{URL.revokeObjectURL(url);$('photo').disabled=$('album').disabled=false}
 }
 async function init(){
@@ -486,8 +492,8 @@ async function init(){
 }
  $('photo').onchange=$('album').onchange=scanPhoto
  $('pair').onsubmit=e=>{e.preventDefault();const parsed=parseCode($('code').value)
- if(!parsed){$('scanStatus').textContent='Введи 16 символов из раздела «Телефон» на ПК или вставь ссылку из QR-кода.';return}
- key=parsed;$('scanStatus').textContent='Подключаюсь…'}
+ if(!parsed){$('scanStatus').textContent=tr('Введи 16 символов из раздела «Телефон» на ПК или вставь ссылку из QR-кода.');return}
+ key=parsed;$('scanStatus').textContent=tr('Подключаюсь…')}
  $('login').hidden=!!key;poll();video()
 }
 init()

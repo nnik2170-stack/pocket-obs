@@ -1,0 +1,31 @@
+name: Publish Pocket OBS 0.6.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-0.6.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'nnik2170-stack/pocket-obs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.5'
+      - name: Test and build Windows x64
+        run: |
+          go test ./...
+          go vet ./...
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w -H windowsgui" -o PocketOBS_Setup_0.6.0.exe .
+      - name: Package and publish v0.6.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.5.6 -p PocketOBS_Windows_0.5.6.zip -O prior.zip
+          python3 docs/package-0.6.0.py
+          gh release create v0.6.0 PocketOBS_Windows_0.6.0.zip --target "$GITHUB_SHA" --title "Pocket OBS v0.6.0 — Five interface languages" --notes-file notes.md --latest
