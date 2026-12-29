@@ -9,7 +9,7 @@ Pocket OBS runs on your Windows PC. Connect your phone to the same home network 
 Extract `PocketOBS_Windows_0.6.0.zip` and run the installer. If you download from the release page, choose this ZIP under **Assets**. The **Source code** archives are for building the app yourself.
 
 <p align="center">
-  <img src="docs/scenes.png" width="320" alt="Pocket OBS on a phone showing a live preview, stream controls and four scenes with Break selected">
+  <img src="docs/scenes-en.png" width="320" alt="Pocket OBS on a phone showing a live preview, stream controls and four scenes with Break selected">
 </p>
 
 <p align="center"><em>Pocket OBS with sample data.</em></p>
@@ -47,7 +47,7 @@ Extract `PocketOBS_Windows_0.6.0.zip` and run the installer. If you download fro
 
 Добавь в OBS два отдельных источника захвата звука приложений для игры и Discord. На ПК открой **Звук → Источники**, назначь три разных источника, включая микрофон, и сохрани настройки. Если в записи слышно эхо, проверь, не дублирует ли их общий звук рабочего стола.
 
-<p align="center"><img src="docs/mixer.png" width="340" alt="Микшер с отдельными ползунками игры, Discord и микрофона"></p>
+<p align="center"><img src="docs/mixer-en.png" width="340" alt="Audio mixer with separate volume controls for the game, Discord and microphone"></p>
 
 Ползунки меняют уровни в OBS. Громкость в наушниках регулируется отдельно в Windows.
 
