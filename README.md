@@ -1,28 +1,30 @@
 # Pocket OBS
 
-**Управляй OBS Studio с телефона, не сворачивая игру.** Переключай сцены, регулируй громкость и сохраняй последние две минуты игры прямо из браузера.
+**Control OBS Studio from your phone without leaving your game.** Switch scenes, adjust audio levels and save the last two minutes of gameplay right from your mobile browser.
 
-Pocket OBS запускается на ПК с Windows x64. Телефон подключается по QR-коду через домашнюю сеть. Устанавливать приложение на телефон или создавать аккаунт Pocket OBS не нужно.
+Pocket OBS runs on your Windows PC. Connect your phone to the same home network and scan the QR code on your PC. No mobile app or Pocket OBS account is required.
 
-**Скачать для Windows** · На странице проекта открой **Releases → v0.6.0 → Assets** и выбери `PocketOBS_Windows_0.6.0.zip`. Внутри находится установщик. Архив **Source code** предназначен для самостоятельной сборки.
+**[Download Pocket OBS for Windows x64](https://github.com/nnik2170-stack/pocket-obs/releases/download/v0.6.0/PocketOBS_Windows_0.6.0.zip)** · [Release notes](https://github.com/nnik2170-stack/pocket-obs/releases/tag/v0.6.0)
+
+Extract `PocketOBS_Windows_0.6.0.zip` and run the installer. If you download from the release page, choose this ZIP under **Assets**. The **Source code** archives are for building the app yourself.
 
 <p align="center">
-  <img src="docs/scenes.png" width="320" alt="Мобильная панель с предпросмотром, кнопками управления эфиром и выбором сцены">
+  <img src="docs/scenes.png" width="320" alt="Pocket OBS on a phone showing a live preview, stream controls and four scenes with Break selected">
 </p>
 
-*Панель Pocket OBS с демонстрационными данными.*
+<p align="center"><em>Pocket OBS with sample data.</em></p>
 
-## Что можно делать с телефона
+## What you can do from your phone
 
-| Раздел | Возможности |
+| Feature | Controls |
 | --- | --- |
-| Эфир | Предпросмотр сцены, таймер, запуск и остановка с подтверждением |
-| Сцены | Переключение между сценами из OBS |
-| Звук | Отдельная громкость игры, Discord и микрофона, отключение звука, индикаторы уровня |
-| Клипы | Запуск буфера повтора и сохранение последних минут на ПК |
-| Twitch | Чат, число зрителей, изменение названия трансляции |
-| DonationAlerts | Последние донаты и сообщения |
-| Заметка | План эфира и таймкоды на ПК, видимые подключённым устройствам. В Twitch текст не отправляется |
+| Stream | Preview the live scene, check elapsed time and confirm before starting or ending a stream. |
+| Scenes | Switch between scenes set up in OBS. |
+| Audio | Adjust game, Discord and microphone levels independently, mute sources and monitor audio meters. |
+| Clips | Start the replay buffer and save recent gameplay to your PC. |
+| Twitch | Read chat, check your viewer count and update the stream title. |
+| DonationAlerts | View recent donations and messages. |
+| Stream notes | Save a stream outline and timestamps on your PC. Connected devices can see your notes. Pocket OBS keeps them off Twitch. |
 
 ## Язык интерфейса
 
